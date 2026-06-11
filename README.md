@@ -1,29 +1,36 @@
 # Smart Contract Security Portfolio
 
 **Auditor:** Bores
-**Focus:** DeFi / ERC20 / ERC721 / Flash loans / Access control
+**Focus:** DeFi / ERC20 / ERC721 / Flash loans / Access control / UUPS upgrades
 
 ---
 
 ## Audits
 
-| # | Target | Scope | Findings | PoCs |
-|---|---|---|---|---|
-| 1 | PasswordStore (Cyfrin FF #1) | 41 SLOC | 2H / 1L / 2I | 2 |
-| 2 | PuppyRaffle (Cyfrin FF #4) | 216 SLOC | 3H / 2M / 1L / 2I | 5 |
+| # | Target | Scope | Findings | PoCs | Report |
+|---|---|---|---|---|---|
+| 1 | PasswordStore (Cyfrin FF #1) | 41 SLOC | 2H / 1L / 2I | 2 | [REPORT.md](passwordstore/REPORT.md) |
+| 2 | PuppyRaffle (Cyfrin FF #4) | 216 SLOC | 3H / 2M / 1L / 2I | 5 | [REPORT.md](puppy-raffle/REPORT.md) |
+| 3 | ThunderLoan (Cyfrin FF #6) | 755 SLOC | 3H / 1M / 1L / 1I | 3 | [REPORT.md](thunder-loan/REPORT.md) |
+
+**Total: 8H / 3M / 3L / 5I across 1,012 SLOC — 10 working PoCs**
 
 ---
 
 ## Vulnerability Coverage
 
 - Reentrancy (cross-function, refund pattern)
-- Weak randomness (block.timestamp + block.difficulty / PREVRANDAO)
+- Weak / predictable randomness (block.timestamp + PREVRANDAO)
 - Integer overflow (uint64 truncation, pre-0.8 Solidity)
 - Missing access control
 - On-chain storage privacy misconception
 - Gas DoS (O(n²) loops)
-- Ambiguous return values / off-by-one sentinel
+- Ambiguous return values
 - Locked ETH via strict balance equality
+- Flash loan fee bypass via deposit() ordering
+- Exchange rate manipulation (CEI violation)
+- UUPS storage collision on upgrade
+- Spot price oracle manipulation
 
 ---
 
@@ -59,14 +66,14 @@ GatekeeperOne/Two/Three, AlienCodex, PuzzleWallet, Switch, Stake, Impersonator.
 
 ## Tooling
 
-- **Foundry** (forge, cast, anvil, chisel)
-- **Slither** static analysis
-- **Solidity** 0.7.x–0.8.x
+- Foundry (forge, cast, anvil, chisel)
+- Slither static analysis
+- Solidity 0.7.x–0.8.x
 
 ---
 
-## Next
+## Next Steps
 
 - [ ] Submit to live Code4rena / Cantina contest
-- [ ] Thunder Loan audit (Cyfrin FF #6)
 - [ ] TSwap audit (Cyfrin FF #5)
+- [ ] Immunefi small-scope program recon

@@ -1,7 +1,7 @@
 # Smart Contract Security Portfolio
 
 **Auditor:** Bores
-**Focus:** DeFi / ERC20 / ERC721 / Flash loans / Access control / UUPS upgrades
+**Focus:** DeFi / ERC20 / ERC721 / AMM / Flash loans / Access control / UUPS upgrades
 
 ---
 
@@ -12,8 +12,9 @@
 | 1 | PasswordStore (Cyfrin FF #1) | 41 SLOC | 2H / 1L / 2I | 2 | [REPORT.md](passwordstore/REPORT.md) |
 | 2 | PuppyRaffle (Cyfrin FF #4) | 216 SLOC | 3H / 2M / 1L / 2I | 5 | [REPORT.md](puppy-raffle/REPORT.md) |
 | 3 | ThunderLoan (Cyfrin FF #6) | 755 SLOC | 3H / 1M / 1L / 1I | 3 | [REPORT.md](thunder-loan/REPORT.md) |
+| 4 | TSwap (Cyfrin FF #5) | 542 SLOC | 2H / 1M / 2L / 2I | 3 | [REPORT.md](tswap/REPORT.md) |
 
-**Total: 8H / 3M / 3L / 5I across 1,012 SLOC — 10 working PoCs**
+**Total: 10H / 4M / 5L / 7I across 1,554 SLOC — 13 working PoCs**
 
 ---
 
@@ -27,10 +28,14 @@
 - Gas DoS (O(n²) loops)
 - Ambiguous return values
 - Locked ETH via strict balance equality
+- AMM invariant break (x*y=k violation)
+- Wrong function parameter (swapExactOutput vs swapExactInput)
+- Fee formula error (10× overcharge)
 - Flash loan fee bypass via deposit() ordering
 - Exchange rate manipulation (CEI violation)
 - UUPS storage collision on upgrade
 - Spot price oracle manipulation
+- Missing deadline modifier
 
 ---
 
@@ -59,7 +64,7 @@
 
 ### Ethernaut — 98/98 tests (40 levels)
 
-All core levels including: Reentrancy, Privacy, King, Elevator, Vault,
+All core levels: Reentrancy, Privacy, King, Elevator, Vault,
 GatekeeperOne/Two/Three, AlienCodex, PuzzleWallet, Switch, Stake, Impersonator.
 
 ---
@@ -75,5 +80,4 @@ GatekeeperOne/Two/Three, AlienCodex, PuzzleWallet, Switch, Stake, Impersonator.
 ## Next Steps
 
 - [ ] Submit to live Code4rena / Cantina contest
-- [ ] TSwap audit (Cyfrin FF #5)
 - [ ] Immunefi small-scope program recon
